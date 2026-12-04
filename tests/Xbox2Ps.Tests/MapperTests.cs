@@ -48,8 +48,10 @@ public class MapperTests
         pads.Add(new Pad { bLeftTrigger = 30, bRightTrigger = 31 });
         pads.Add(Press(XInput.BACK, XInput.START));
 
-        foreach (var pad in pads)
+        foreach (var random in pads)
         {
+            var pad = random;
+            pad.wButtons &= unchecked((ushort)~Ds4.TOUCHPAD); // reserved in XInput; carries the DS4 touchpad click
             Legacy.BuildPacket(expected, pad);
             Mapper.Build(actual, pad, compiled);
             Assert.Equal(expected, actual);

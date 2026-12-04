@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **DualShock 4 support**, so it can be used over Bluetooth in PS Remote Play without a cable. Buttons, sticks, analog triggers, PS and touchpad click are passed through. No rumble, touchpad swipes or gyro yet.
+
 ## 1.1.0
 
 - **Keyboard and mouse.** Play through Remote Play with a keyboard and mouse, with or without an Xbox controller; both can be used at once.

@@ -2,7 +2,7 @@
 
 # xbox2ps
 
-**Use an Xbox controller, or a keyboard and mouse, in PS Remote Play on Windows.**
+**Use an Xbox controller, a DualShock 4 over Bluetooth, or a keyboard and mouse, in PS Remote Play on Windows.**
 
 Sony's PS Remote Play app for PC only accepts PlayStation controllers. xbox2ps reads your Xbox controller, or your keyboard and mouse, and plays them through a virtual DualSense (PS5 controller), so Remote Play sees a real-looking PlayStation pad. It works with games that want a DualSense too.
 
@@ -10,6 +10,7 @@ The older free tools stopped working with Remote Play in 2023. Remote Play 6 and
 
 ## Features
 
+- **DualShock 4 without a cable.** PS Remote Play only takes a DualShock 4 over USB; xbox2ps reads one over Bluetooth and plays it through the virtual DualSense. It takes the first controller slot, and shows up in the app as the Xbox controller (Cross/Circle/Square/Triangle count as A/B/X/Y). No rumble, touchpad swipes or gyro yet.
 - Every Xbox button, the d-pad, both sticks and both analog triggers are mapped to the DualSense.
 - **Rumble:** the game's rumble is sent to your Xbox controller.
 - **Remap anything.** Any Xbox button can press any DualSense button, including PS, Touchpad click and Mute.
@@ -25,7 +26,7 @@ The older free tools stopped working with Remote Play in 2023. Remote Play 6 and
 
 ## Setup
 
-You need Windows 10 or 11, and an Xbox controller (Xbox One, Series X|S, or Xbox 360, on USB or Bluetooth) or a keyboard and mouse.
+You need Windows 10 or 11, and an Xbox controller (Xbox One, Series X|S, or Xbox 360, on USB or Bluetooth), a DualShock 4, or a keyboard and mouse.
 
 ### 1. Install VIIPER (once)
 
@@ -144,7 +145,7 @@ dotnet publish src/xbox2ps -c Release -o dist
 
 | Project | What's in it |
 |---|---|
-| `src/Xbox2Ps.Core` | XInput, keyboard and mouse input, the VIIPER client, profiles, the mapper and the mapping loop. No UI. |
+| `src/Xbox2Ps.Core` | XInput, the DualShock 4 HID reader, keyboard and mouse input, the VIIPER client, profiles, the mapper and the mapping loop. No UI. |
 | `src/xbox2ps` | The WPF app. |
 | `tests/Xbox2Ps.Tests` | The tests, including one that checks the default profile matches the original console version byte for byte. |
 
@@ -155,6 +156,7 @@ xbox2ps is free. If it saved you from buying a DualSense, consider supporting de
 ## Credits and license
 
 - **xbox2ps** is released under the [MIT license](LICENSE).
+- **[HidSharp](https://www.zer7.com/software/hidsharp)** (Apache-2.0) is used to read the DualShock 4.
 - **[VIIPER](https://github.com/Alia5/VIIPER)** by Alia5 provides the virtual USB DualSense. It's licensed under GPL-3.0, installed separately and not bundled with xbox2ps. xbox2ps talks to it over its local network API.
 
 xbox2ps isn't affiliated with, endorsed by or sponsored by Sony Interactive Entertainment or Microsoft. PlayStation, DualSense and PS Remote Play are trademarks of Sony Interactive Entertainment. Xbox is a trademark of Microsoft.

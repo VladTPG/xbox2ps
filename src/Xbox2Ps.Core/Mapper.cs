@@ -125,6 +125,7 @@ public static class Mapper
             if (IsPressed(g, (XboxInput)i, c.Threshold)) pressed |= 1 << i;
 
         var o = new Out();
+        if ((g.wButtons & Ds4.TOUCHPAD) != 0) o.Press(DsOutput.Touchpad);
 
         // Combos first; their inputs don't also fire their own mappings while held.
         int suppressed = 0;

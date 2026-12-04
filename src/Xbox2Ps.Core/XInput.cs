@@ -48,6 +48,16 @@ public static class XInput
 
     public static bool TryGetState(uint index, out XINPUT_STATE state)
     {
+        // A DualShock 4, when present, takes the first slot.
+        if (index == 0 && Ds4.TryGetState(out state)) return true;
+
+        bool ok = TryGetNative(index, out state);
+        state.Gamepad.wButtons &= unchecked((ushort)~Ds4.TOUCHPAD); // reserved bit; only the DS4 sets it
+        return ok;
+    }
+
+    private static bool TryGetNative(uint index, out XINPUT_STATE state)
+    {
         if (_useEx)
         {
             try { return XInputGetStateEx(index, out state) == 0; }
@@ -68,6 +78,8 @@ public static class XInput
     public static void SetVibration(int slot, ushort left, ushort right)
     {
         if (slot < 0) return;
+        // No rumble for the DualShock 4 yet; don't shake some other pad in its place.
+        if (slot == 0 && Ds4.TryGetState(out _)) return;
         var vib = new XINPUT_VIBRATION { wLeftMotorSpeed = left, wRightMotorSpeed = right };
         XInputSetState((uint)slot, ref vib);
     }
